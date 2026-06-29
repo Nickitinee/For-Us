@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        body {
+            background-color: #ffeef2;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #4a4a4a;
+            overflow: hidden;
+        }
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(209, 73, 73, 0.1);
+            text-align: center;
+            max-width: 450px;
+            width: 85%;
+            border: 1px solid #ffd1dc;
+        }
+        h1 {
+            color: #ff6b8b;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+        p {
+            line-height: 1.6;
+            font-size: 16px;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+            min-height: 50px;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        #yes-btn {
+            background-color: #ff6b8b;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 107, 139, 0.4);
+        }
+        #yes-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff4f76;
+        }
+        #no-btn {
+            background-color: #f0f0f0;
+            color: #7c7c7c;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="main-card">
+        <h1>Please hear me out... ❤️</h1>
+        <p>I apologise for hurting you however I did, honestly I'd rather learn more in detail on how I hurt you.</p>
+        <p>But the focus of this is to tell you that I believe the relationship is worth fighting for. What we've built is worth fighting for. I still love you and don't ever intend on ever getting tired of you.</p>
+        <p>So if there is any part of you that's open to trying again, I'd love that chance.</p>
+        
+        <div class="btn-container">
+            <button id="yes-btn" onclick="acceptRequest()">Let's give the relationship a chance</button>
+            <button id="no-btn" onmouseover="moveButton()" onclick="moveButton()">No</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const noBtn = document.getElementById('no-btn');
+            
+            // Generate a random position on the user's screen
+            const padding = 20;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            const randomX = Math.floor(Math.random() * maxX);
+            const randomY = Math.floor(Math.random() * maxY);
+            
+            // Make it float and move to the random spot
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function acceptRequest() {
+            const card = document.getElementById('main-card');
+            card.innerHTML = `
+                <h1 style="font-size: 50px; margin-bottom: 10px;">❤️</h1>
+                <h1>Thank you...</h1>
+                <p style="text-align: center; font-size: 18px;">You've made me the happiest person alive. Let's talk and build something beautiful together. I love you.</p>
+            `;
+        }
+    </script>
+</body>
+</html>
